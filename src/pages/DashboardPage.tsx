@@ -1,10 +1,22 @@
 import { IonButton, IonContent, IonHeader, IonTitle, IonToolbar } from '@ionic/react';
 
+import { useState } from 'react';
+import { scanBarcode } from '../components/scanBarcode';
 import { useAuth } from '../contexts/useAuth';
 import './DashboardPage.css';
 
 const DashboardPage: React.FC = () => {
   const { logout } = useAuth();
+
+  const onScanClick = async () => {
+    const code = await scanBarcode();
+    if (code) {
+      console.log('Scanned value:', code);
+      setBarcode(code);
+    }
+  };
+
+  const [barcode, setBarcode] = useState("");
 
   return (
     <>
@@ -30,7 +42,7 @@ const DashboardPage: React.FC = () => {
             </span>
           </header>
 
-          <section className="dashboard-metrics" aria-label="Fleet summary">
+          <section className="dashboard-metrics" aria-label="Business summary">
             <article className="dashboard-metric">
               <span className="dashboard-metric-label">REGISTERED USERS</span>
               <strong>0</strong>
@@ -48,7 +60,20 @@ const DashboardPage: React.FC = () => {
             </article>
           </section>
 
-          
+          <section className="dashboard-inventory" aria-labelledby="inventory-title">
+            <div className="dashboard-section-heading">
+              <div>
+                <p className="dashboard-eyebrow">SCAN BARCODE {barcode}</p>
+              </div>
+              <span className="dashboard-unit-count">0 UNITS</span>
+            </div>
+            <div className="dashboard-empty-state">
+              <IonButton className="scan-button" expand="block" type="submit" onClick={onScanClick}>
+                Scan Barcode
+              </IonButton>
+              {barcode && <p>Scanned Barcode: {barcode}</p>}
+            </div>
+          </section>
         </main>
       </IonContent>
     </>
