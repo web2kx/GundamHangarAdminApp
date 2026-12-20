@@ -1,0 +1,6 @@
+.private-route-loading {
+  display: grid;
+  min-height: 100%;
+  place-items: center;
+  color: var(--ion-color-medium);
+}
