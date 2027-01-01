@@ -26,6 +26,10 @@
 !/.vscode/extensions.json
 .idea
 
+# local asset data
+/src/assets/data/*
+!/src/assets/data/.gitkeep
+
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*

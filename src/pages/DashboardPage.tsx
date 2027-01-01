@@ -1,6 +1,6 @@
-import { IonButton, IonContent, IonHeader, IonTitle, IonToolbar } from '@ionic/react';
-
+import { IonButton, IonButtons, IonContent, IonHeader, IonMenuButton, IonTitle, IonToolbar } from '@ionic/react';
 import { useState } from 'react';
+
 import { scanBarcode } from '../components/scanBarcode';
 import { useAuth } from '../contexts/useAuth';
 import './DashboardPage.css';
@@ -11,17 +11,19 @@ const DashboardPage: React.FC = () => {
   const onScanClick = async () => {
     const code = await scanBarcode();
     if (code) {
-      console.log('Scanned value:', code);
       setBarcode(code);
     }
   };
 
-  const [barcode, setBarcode] = useState("");
+  const [barcode, setBarcode] = useState('');
 
   return (
     <>
       <IonHeader>
         <IonToolbar>
+          <IonButtons slot="start">
+            <IonMenuButton autoHide={false} menu="main-menu" />
+          </IonButtons>
           <IonTitle>Gundam Hangar</IonTitle>
           <IonButton slot="end" fill="clear" onClick={() => void logout()}>
             Sign out
@@ -72,6 +74,9 @@ const DashboardPage: React.FC = () => {
                 Scan Barcode
               </IonButton>
               {barcode && <p>Scanned Barcode: {barcode}</p>}
+              <IonButton fill="outline" routerLink="/system-order">
+                Open System Order
+              </IonButton>
             </div>
           </section>
         </main>
