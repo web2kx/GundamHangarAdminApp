@@ -2,9 +2,11 @@ import { IonApp, IonRouterOutlet, setupIonicReact } from '@ionic/react';
 import { IonReactRouter } from '@ionic/react-router';
 import { Navigate, Route } from 'react-router-dom';
 
+import MobileMenu from './components/MobileMenu';
 import { AuthProvider } from './contexts/AuthContext';
 import DashboardPage from './pages/DashboardPage';
 import LoginPage from './pages/LoginPage';
+import SystemOrderPage from './pages/SystemOrderPage';
 import PrivateRoute from './routes/PrivateRoute';
 
 /* Core CSS required for Ionic components to work properly */
@@ -43,13 +45,22 @@ const App: React.FC = () => (
   <IonApp>
     <AuthProvider>
       <IonReactRouter>
-        <IonRouterOutlet>
+        <MobileMenu />
+        <IonRouterOutlet id="main-content">
           <Route path="/" element={<LoginPage />} />
           <Route
             path="/dashboard"
             element={
               <PrivateRoute>
                 <DashboardPage />
+              </PrivateRoute>
+            }
+          />
+          <Route
+            path="/system-order"
+            element={
+              <PrivateRoute>
+                <SystemOrderPage />
               </PrivateRoute>
             }
           />

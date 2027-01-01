@@ -1,0 +1,9 @@
+.mobile-menu-list {
+  padding-top: 12px;
+}
+
+.mobile-menu-list ion-item {
+  --min-height: 52px;
+  font-size: 14px;
+  font-weight: 600;
+}
