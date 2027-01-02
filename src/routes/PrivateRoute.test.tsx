@@ -43,7 +43,7 @@ test('redirects to login when secure storage has no tokens', async () => {
 });
 
 test('renders the dashboard when both tokens are restored', async () => {
-  const validToken = `e30.${btoa(JSON.stringify({ exp: Math.floor(Date.now() / 1000) + 60 }))}.signature`;
+  const validToken = `e30.${btoa(JSON.stringify({ exp: Math.floor(Date.now() / 1000) + 300 }))}.signature`;
   getSecureValue.mockResolvedValue({ value: validToken });
 
   renderProtectedDashboard(true);
@@ -55,6 +55,7 @@ test('redirects and logs out when the access token has expired', async () => {
   const expiredToken = `e30.${btoa(JSON.stringify({ exp: Math.floor(Date.now() / 1000) - 60 }))}.signature`;
   const logout = vi.fn().mockResolvedValue(undefined);
   getSecureValue.mockResolvedValue({ value: expiredToken });
+  vi.stubGlobal('fetch', vi.fn().mockResolvedValue(new Response(null, { status: 401 })));
 
   renderProtectedDashboard(true, logout);
 

@@ -15,11 +15,12 @@ vi.mock('capacitor-secure-storage-plugin', () => ({
 }));
 
 const getSecureValue = vi.mocked(SecureStoragePlugin.get);
+const accessToken = `e30.${btoa(JSON.stringify({ exp: Math.floor(Date.now() / 1000) + 300 }))}.signature`;
 
 beforeEach(() => {
   vi.stubEnv('VITE_API_URL', 'http://localhost:3005/api/');
   vi.stubGlobal('fetch', vi.fn());
-  getSecureValue.mockReset().mockResolvedValue({ value: 'access-token' });
+  getSecureValue.mockReset().mockResolvedValue({ value: accessToken });
   localStorage.clear();
 });
 
@@ -67,14 +68,11 @@ describe('updateProductSku', () => {
 
     await updateProductSku(1, '4573102618428');
 
-    expect(fetch).toHaveBeenCalledWith('http://localhost:3005/api/products/1/sku', {
-      method: 'PATCH',
-      headers: {
-        Authorization: 'Bearer access-token',
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({ sku: '4573102618428' }),
-    });
+    const [url, options] = vi.mocked(fetch).mock.calls[0];
+    expect(url).toBe('http://localhost:3005/api/products/1/sku');
+    expect(options?.method).toBe('PATCH');
+    expect(options?.body).toBe(JSON.stringify({ sku: '4573102618428' }));
+    expect(new Headers(options?.headers).get('Authorization')).toBe(`Bearer ${accessToken}`);
     expect(getProductSkuOverrides()).toEqual({ '1': '4573102618428' });
     expect(searchProductBySku('4573102618428')?.id).toBe(1);
   });

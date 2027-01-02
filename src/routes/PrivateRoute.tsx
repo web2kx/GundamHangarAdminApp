@@ -1,11 +1,10 @@
 import { IonPage } from '@ionic/react';
-import { SecureStoragePlugin } from 'capacitor-secure-storage-plugin';
 import type { ReactNode } from 'react';
 import { useEffect, useState } from 'react';
 import { Navigate } from 'react-router-dom';
 
 import { useAuth } from '../contexts/useAuth';
-import { isTokenExpired } from '../services/authService';
+import { getValidAccessToken } from '../services/authService';
 import './PrivateRoute.css';
 
 interface PrivateRouteProps {
@@ -29,14 +28,10 @@ const PrivateRoute: React.FC<PrivateRouteProps> = ({ children }) => {
 
     const validateToken = async () => {
       try {
-        const { value: token } = await SecureStoragePlugin.get({ key: 'token' });
-        const isExpired = isTokenExpired(token);
+        await getValidAccessToken();
         if (isMounted) {
-          setHasValidToken(!isExpired);
+          setHasValidToken(true);
           setValidatedSessionVersion(sessionVersion);
-        }
-        if (isExpired && isMounted) {
-          await logout();
         }
       } catch {
         if (isMounted) {
