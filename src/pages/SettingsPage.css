@@ -1,0 +1,82 @@
+.settings-content {
+  --background: #f5f6f2;
+}
+
+.settings-shell {
+  width: min(100%, 900px);
+  margin: 0 auto;
+  padding: clamp(28px, 5vw, 64px);
+  color: #202821;
+}
+
+.settings-intro {
+  padding-bottom: 32px;
+  border-bottom: 1px solid var(--ion-color-secondary-gray);
+}
+
+.settings-eyebrow {
+  margin: 0 0 10px;
+  color: var(--ion-color-primary);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.settings-intro h1,
+.settings-card h2 {
+  margin: 0;
+  font-weight: 600;
+}
+
+.settings-intro p:last-child,
+.settings-card p {
+  color: #6f786f;
+}
+
+.settings-card {
+  margin-top: 28px;
+  padding: 28px;
+  border: 1px solid var(--ion-color-secondary-gray);
+  background: #fbfcf9;
+}
+
+.settings-card p {
+  margin: 14px 0 0;
+}
+
+.settings-card button {
+  min-height: 42px;
+  margin-top: 22px;
+  padding: 0 16px;
+  border: 1px solid var(--ion-color-primary);
+  border-radius: 2px;
+  background: transparent;
+  color: var(--ion-color-primary);
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.settings-card button:disabled {
+  border-color: var(--ion-color-secondary-gray);
+  color: #818a80;
+  cursor: not-allowed;
+}
+
+.settings-card .settings-message {
+  color: var(--ion-color-primary);
+}
+
+@media (max-width: 600px) {
+  .settings-shell {
+    padding: 28px 20px;
+  }
+
+  .settings-card {
+    padding: 22px 20px;
+  }
+
+  .settings-card button {
+    width: 100%;
+  }
+}

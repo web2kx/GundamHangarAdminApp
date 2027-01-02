@@ -1,6 +1,27 @@
-import { describe, expect, test } from 'vitest';
+import { SecureStoragePlugin } from 'capacitor-secure-storage-plugin';
+import { beforeEach, describe, expect, test, vi } from 'vitest';
 
-import { searchProductBySku } from './productService';
+import {
+  PRODUCT_SKU_OVERRIDES_KEY,
+  clearProductSkuOverrides,
+  getProductSkuOverrides,
+  searchProductBySku,
+  searchProducts,
+  updateProductSku,
+} from './productService';
+
+vi.mock('capacitor-secure-storage-plugin', () => ({
+  SecureStoragePlugin: { get: vi.fn() },
+}));
+
+const getSecureValue = vi.mocked(SecureStoragePlugin.get);
+
+beforeEach(() => {
+  vi.stubEnv('VITE_API_URL', 'http://localhost:3005/api/');
+  vi.stubGlobal('fetch', vi.fn());
+  getSecureValue.mockReset().mockResolvedValue({ value: 'access-token' });
+  localStorage.clear();
+});
 
 describe('searchProductBySku', () => {
   test('returns the product with an exact SKU match', () => {
@@ -18,5 +39,49 @@ describe('searchProductBySku', () => {
   test('does not return partial or empty matches', () => {
     expect(searchProductBySku('mg-rx0')).toBeUndefined();
     expect(searchProductBySku('  ')).toBeUndefined();
+  });
+});
+
+describe('searchProducts', () => {
+  test('returns the closest name matches first', () => {
+    const results = searchProducts('phenex narrative');
+
+    expect(results[0]?.sku).toBe('mg-rx0-unicorn-nt');
+  });
+
+  test('returns close matches for minor spelling differences', () => {
+    expect(searchProducts('unicorn nt')[0]?.id).toBe(1);
+  });
+
+  test('limits and ignores short search terms', () => {
+    expect(searchProducts('gundam', 3)).toHaveLength(3);
+    expect(searchProducts('g')).toEqual([]);
+  });
+});
+
+describe('updateProductSku', () => {
+  test('patches the selected product with the scanned SKU', async () => {
+    vi.mocked(fetch).mockResolvedValue(new Response(null, { status: 200 }));
+
+    await updateProductSku(1, '4573102618428');
+
+    expect(fetch).toHaveBeenCalledWith('http://localhost:3005/api/products/1/sku', {
+      method: 'PATCH',
+      headers: {
+        Authorization: 'Bearer access-token',
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({ sku: '4573102618428' }),
+    });
+    expect(getProductSkuOverrides()).toEqual({ '1': '4573102618428' });
+    expect(searchProductBySku('4573102618428')?.id).toBe(1);
+  });
+
+  test('clears locally stored product SKU overrides', () => {
+    localStorage.setItem(PRODUCT_SKU_OVERRIDES_KEY, JSON.stringify({ '1': 'updated-sku' }));
+
+    clearProductSkuOverrides();
+
+    expect(localStorage.getItem(PRODUCT_SKU_OVERRIDES_KEY)).toBeNull();
   });
 });
