@@ -6,6 +6,7 @@ import MobileMenu from './components/MobileMenu';
 import { AuthProvider } from './contexts/AuthContext';
 import DashboardPage from './pages/DashboardPage';
 import LoginPage from './pages/LoginPage';
+import SettingsPage from './pages/SettingsPage';
 import SystemOrderPage from './pages/SystemOrderPage';
 import PrivateRoute from './routes/PrivateRoute';
 
@@ -61,6 +62,14 @@ const App: React.FC = () => (
             element={
               <PrivateRoute>
                 <SystemOrderPage />
+              </PrivateRoute>
+            }
+          />
+          <Route
+            path="/settings"
+            element={
+              <PrivateRoute>
+                <SettingsPage />
               </PrivateRoute>
             }
           />

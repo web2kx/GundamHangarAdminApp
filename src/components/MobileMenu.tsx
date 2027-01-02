@@ -43,6 +43,9 @@ const MobileMenu: React.FC = () => {
             <IonItem button detail={false} onClick={() => void navigate('/system-order')}>
               System Order
             </IonItem>
+            <IonItem button detail={false} onClick={() => void navigate('/settings')}>
+              Settings
+            </IonItem>
             <IonItem
               button
               detail={false}
