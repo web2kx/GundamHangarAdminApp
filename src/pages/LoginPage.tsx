@@ -1,14 +1,14 @@
-import { IonButton, IonContent, IonInput, IonItem, IonLabel, IonPage } from '@ionic/react';
+import { IonButton, IonContent, IonInput, IonItem, IonLabel, IonPage, useIonRouter } from '@ionic/react';
 import type { FormEvent } from 'react';
 import { useState } from 'react';
-import { Navigate, useNavigate } from 'react-router-dom';
+import { Navigate } from 'react-router-dom';
 
 import { useAuth } from '../contexts/useAuth';
 import './LoginPage.css';
 
 const LoginPage: React.FC = () => {
   const { isAuthenticated, isLoading, login } = useAuth();
-  const navigate = useNavigate();
+  const router = useIonRouter();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -21,7 +21,7 @@ const LoginPage: React.FC = () => {
 
     try {
       await login({ email, password });
-      navigate('/dashboard', { replace: true });
+      router.push('/dashboard', 'root', 'replace');
     } catch (error) {
       setErrorMessage(error instanceof Error ? error.message : 'Unable to sign in. Please try again.');
     } finally {
