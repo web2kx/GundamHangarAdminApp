@@ -1,6 +1,6 @@
-import { SecureStoragePlugin } from 'capacitor-secure-storage-plugin';
-
 import productsCsv from '../assets/data/products_for_app_update.csv?raw';
+
+import { authenticatedFetch } from './authService';
 
 export interface Product {
   id: number;
@@ -201,17 +201,9 @@ export const updateProductSku = async (productId: number, sku: string): Promise<
     throw new Error('VITE_API_URL is not configured.');
   }
 
-  const { value: token } = await SecureStoragePlugin.get({ key: 'token' });
-  if (!token) {
-    throw new Error('You must be signed in to update a product.');
-  }
-
-  const response = await fetch(`${apiUrl.replace(/\/+$/, '')}/products/${productId}/sku`, {
+  const response = await authenticatedFetch(`${apiUrl.replace(/\/+$/, '')}/products/${productId}/sku`, {
     method: 'PATCH',
-    headers: {
-      Authorization: `Bearer ${token}`,
-      'Content-Type': 'application/json',
-    },
+    headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ sku }),
   });
 

@@ -10,6 +10,7 @@ vi.mock('capacitor-secure-storage-plugin', () => ({
 }));
 
 const getSecureValue = vi.mocked(SecureStoragePlugin.get);
+const accessToken = `e30.${btoa(JSON.stringify({ exp: Math.floor(Date.now() / 1000) + 300 }))}.signature`;
 const payload: NewOrderPayload = {
   items: [{ product_id: 1, quantity: 3 }],
   shipping: 0,
@@ -20,7 +21,7 @@ const payload: NewOrderPayload = {
 beforeEach(() => {
   vi.stubEnv('VITE_API_URL', 'http://localhost:3005/api/');
   vi.stubGlobal('fetch', vi.fn());
-  getSecureValue.mockReset().mockResolvedValue({ value: 'access-token' });
+  getSecureValue.mockReset().mockResolvedValue({ value: accessToken });
 });
 
 test('posts an authenticated order to the orders endpoint', async () => {
@@ -28,14 +29,11 @@ test('posts an authenticated order to the orders endpoint', async () => {
 
   await expect(createOrder(payload)).resolves.toEqual({ orderIds: ['42'] });
 
-  expect(fetch).toHaveBeenCalledWith('http://localhost:3005/api/orders', {
-    method: 'POST',
-    headers: {
-      Authorization: 'Bearer access-token',
-      'Content-Type': 'application/json',
-    },
-    body: JSON.stringify(payload),
-  });
+  const [url, options] = vi.mocked(fetch).mock.calls[0];
+  expect(url).toBe('http://localhost:3005/api/orders');
+  expect(options?.method).toBe('POST');
+  expect(options?.body).toBe(JSON.stringify(payload));
+  expect(new Headers(options?.headers).get('Authorization')).toBe(`Bearer ${accessToken}`);
 });
 
 test('extracts multiple order IDs from a nested response', async () => {

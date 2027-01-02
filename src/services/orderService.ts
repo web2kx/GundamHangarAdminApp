@@ -1,6 +1,6 @@
-import { SecureStoragePlugin } from 'capacitor-secure-storage-plugin';
-
 import type { NewOrderPayload } from '../model/types';
+
+import { authenticatedFetch } from './authService';
 
 export interface CreateOrderResult {
   orderIds: string[];
@@ -48,17 +48,9 @@ export const createOrder = async (payload: NewOrderPayload): Promise<CreateOrder
     throw new Error('VITE_API_URL is not configured.');
   }
 
-  const { value: token } = await SecureStoragePlugin.get({ key: 'token' });
-  if (!token) {
-    throw new Error('You must be signed in to create an order.');
-  }
-
-  const response = await fetch(`${apiUrl.replace(/\/+$/, '')}/orders`, {
+  const response = await authenticatedFetch(`${apiUrl.replace(/\/+$/, '')}/orders`, {
     method: 'POST',
-    headers: {
-      Authorization: `Bearer ${token}`,
-      'Content-Type': 'application/json',
-    },
+    headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(payload),
   });
 
