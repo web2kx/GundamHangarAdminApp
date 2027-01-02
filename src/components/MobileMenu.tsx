@@ -1,10 +1,27 @@
-import { IonContent, IonHeader, IonItem, IonList, IonMenu, IonMenuToggle, IonTitle, IonToolbar } from '@ionic/react';
+import {
+  IonContent,
+  IonHeader,
+  IonItem,
+  IonList,
+  IonMenu,
+  IonTitle,
+  IonToolbar,
+  menuController,
+  useIonRouter,
+} from '@ionic/react';
 
+import packageJson from '../../package.json';
 import { useAuth } from '../contexts/useAuth';
 import './MobileMenu.css';
 
 const MobileMenu: React.FC = () => {
   const { isAuthenticated, logout } = useAuth();
+  const router = useIonRouter();
+
+  const navigate = async (path: string) => {
+    await menuController.close('main-menu');
+    router.push(path, 'root');
+  };
 
   if (!isAuthenticated) {
     return null;
@@ -17,24 +34,27 @@ const MobileMenu: React.FC = () => {
           <IonTitle>Gundam Hangar</IonTitle>
         </IonToolbar>
       </IonHeader>
-      <IonContent>
-        <IonList className="mobile-menu-list">
-          <IonMenuToggle autoHide={false}>
-            <IonItem button detail={false} routerDirection="root" routerLink="/dashboard">
+      <IonContent className="mobile-menu-content">
+        <div className="mobile-menu-layout">
+          <IonList className="mobile-menu-list">
+            <IonItem button detail={false} onClick={() => void navigate('/dashboard')}>
               Dashboard
             </IonItem>
-          </IonMenuToggle>
-          <IonMenuToggle autoHide={false}>
-            <IonItem button detail={false} routerDirection="root" routerLink="/system-order">
+            <IonItem button detail={false} onClick={() => void navigate('/system-order')}>
               System Order
             </IonItem>
-          </IonMenuToggle>
-          <IonMenuToggle autoHide={false}>
-            <IonItem button detail={false} onClick={() => void logout()}>
+            <IonItem
+              button
+              detail={false}
+              onClick={() => {
+                void menuController.close('main-menu').then(logout);
+              }}
+            >
               Sign out
             </IonItem>
-          </IonMenuToggle>
-        </IonList>
+          </IonList>
+          <p className="mobile-menu-version">Version {packageJson.version}</p>
+        </div>
       </IonContent>
     </IonMenu>
   );

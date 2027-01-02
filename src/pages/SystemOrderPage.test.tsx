@@ -10,6 +10,10 @@ vi.mock('../components/scanBarcode', () => ({
   scanBarcode: vi.fn(),
 }));
 
+vi.mock('../contexts/useAuth', () => ({
+  useAuth: () => ({ logout: vi.fn() }),
+}));
+
 vi.mock('../services/orderService', () => ({
   createOrder: vi.fn(),
 }));
