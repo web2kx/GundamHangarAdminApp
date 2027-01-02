@@ -11,7 +11,7 @@
 
 .system-order-intro {
   padding-bottom: 32px;
-  border-bottom: 1px solid #dce1d9;
+  border-bottom: 1px solid var(--ion-color-secondary-gray);
 }
 
 .system-order-eyebrow {
@@ -44,7 +44,7 @@
 .system-order-queue {
   margin-top: 28px;
   padding: 28px;
-  border: 1px solid #dce1d9;
+  border: 1px solid var(--ion-color-secondary-gray);
   background: #fbfcf9;
 }
 
@@ -136,8 +136,8 @@
 
 .system-order-quantity input {
   width: 56px;
-  border-right: 1px solid #dce1d9;
-  border-left: 1px solid #dce1d9;
+  border-right: 1px solid var(--ion-color-secondary-gray);
+  border-left: 1px solid var(--ion-color-secondary-gray);
   outline: none;
   caret-color: #202821;
   pointer-events: auto;
@@ -189,7 +189,7 @@
 .system-order-message {
   margin: 18px 0 0;
   padding: 14px 18px;
-  border: 1px solid #dce1d9;
+  border: 1px solid var(--ion-color-secondary-gray);
   background: #fbfcf9;
 }
 

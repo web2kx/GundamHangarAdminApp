@@ -8,6 +8,7 @@ http://ionicframework.com/docs/theming/ */
 	--ion-color-primary-contrast-rgb: 255, 255, 255;
 	--ion-color-primary-shade: #970000;
 	--ion-color-primary-tint: #b51a1a;
+	--ion-color-secondary-gray: #dce1d9;
 }
 
 .ion-color-primary {

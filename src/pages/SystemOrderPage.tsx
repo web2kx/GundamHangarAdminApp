@@ -1,6 +1,7 @@
-import { IonButton, IonButtons, IonContent, IonHeader, IonMenuButton, IonTitle, IonToolbar } from '@ionic/react';
+import { IonButton, IonContent } from '@ionic/react';
 import { useState } from 'react';
 
+import AppHeader from '../components/AppHeader';
 import { scanBarcode } from '../components/scanBarcode';
 import { createOrder } from '../services/orderService';
 import type { Product } from '../services/productService';
@@ -92,14 +93,7 @@ const SystemOrderPage: React.FC = () => {
 
   return (
     <>
-      <IonHeader>
-        <IonToolbar>
-          <IonButtons slot="start">
-            <IonMenuButton autoHide={false} menu="main-menu" />
-          </IonButtons>
-          <IonTitle>System Order</IonTitle>
-        </IonToolbar>
-      </IonHeader>
+      <AppHeader title="System Order" />
       <IonContent fullscreen className="system-order-content">
         <main className="system-order-shell">
           <header className="system-order-intro">

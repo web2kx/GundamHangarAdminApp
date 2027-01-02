@@ -2,6 +2,19 @@
   padding-top: 12px;
 }
 
+.mobile-menu-layout {
+  display: flex;
+  min-height: 100%;
+  flex-direction: column;
+}
+
+.mobile-menu-version {
+  margin: auto 0 0;
+  padding: 16px 20px;
+  color: var(--ion-color-medium);
+  font-size: 12px;
+}
+
 .mobile-menu-list ion-item {
   --min-height: 52px;
   font-size: 14px;

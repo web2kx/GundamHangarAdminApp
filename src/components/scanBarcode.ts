@@ -25,8 +25,17 @@ export async function scanBarcode(): Promise<string | null> {
     });
 
     return result.ScanResult;
-  } catch (error) {
-    console.error('Scan canceled or failed:', error);
+  } catch (error: unknown) {
+    if (
+      typeof error === 'object' &&
+      error !== null &&
+      'code' in error &&
+      error.code === 'OS-PLUG-BARC-0006'
+    ) {
+      return null;
+    }
+
+    console.error('Barcode scan failed:', error);
     return null;
   }
 }
