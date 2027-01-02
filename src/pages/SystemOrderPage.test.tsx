@@ -30,6 +30,8 @@ test('scans a barcode and displays the matching product', async () => {
   await screen.findByText('Product found');
   expect(screen.getByText('P.Bandai MG 1/100 RX-0 Unicorn Gundam 03 Phenex [Narrative Ver.]')).toBeDefined();
   expect(screen.getByText('mg-rx0-unicorn-nt')).toBeDefined();
+  expect(screen.getByText('$300.00')).toBeDefined();
+  expect(screen.getByText('$270.00')).toBeDefined();
   expect(screen.getByRole('spinbutton', { name: 'Quantity' })).toHaveValue(1);
 });
 

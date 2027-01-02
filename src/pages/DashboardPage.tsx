@@ -7,6 +7,8 @@ import type { Product } from '../services/productService';
 import { searchProductBySku, searchProducts, updateProductSku } from '../services/productService';
 import './DashboardPage.css';
 
+const formatPrice = (value: number) => `$${value.toFixed(2)}`;
+
 const DashboardPage: React.FC = () => {
   const onScanClick = async () => {
     const code = await scanBarcode();
@@ -135,6 +137,14 @@ const DashboardPage: React.FC = () => {
                       <div>
                         <dt>SKU</dt>
                         <dd>{scannedProduct.sku}</dd>
+                      </div>
+                      <div>
+                        <dt>Price</dt>
+                        <dd>{formatPrice(scannedProduct.price)}</dd>
+                      </div>
+                      <div>
+                        <dt>Discount</dt>
+                        <dd>{formatPrice(scannedProduct.discountedPrice)}</dd>
                       </div>
                     </dl>
                     {wasProductSuggested && (

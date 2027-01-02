@@ -8,6 +8,8 @@ import type { Product } from '../services/productService';
 import { searchProductBySku } from '../services/productService';
 import './SystemOrderPage.css';
 
+const formatPrice = (value: number) => `$${value.toFixed(2)}`;
+
 interface QueuedProduct {
   product: Product;
   quantity: number;
@@ -134,6 +136,14 @@ const SystemOrderPage: React.FC = () => {
                     <div>
                       <dt>SKU</dt>
                       <dd>{product.sku}</dd>
+                    </div>
+                    <div>
+                      <dt>Price</dt>
+                      <dd>{formatPrice(product.price)}</dd>
+                    </div>
+                    <div>
+                      <dt>Discount</dt>
+                      <dd>{formatPrice(product.discountedPrice)}</dd>
                     </div>
                     <div className="system-order-quantity-row">
                       <dt>Quantity</dt>

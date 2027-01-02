@@ -1,11 +1,13 @@
 import { SecureStoragePlugin } from 'capacitor-secure-storage-plugin';
 
-import productsCsv from '../assets/data/products_for_app.csv?raw';
+import productsCsv from '../assets/data/products_for_app_update.csv?raw';
 
 export interface Product {
   id: number;
   name: string;
   sku: string;
+  price: number;
+  discountedPrice: number;
 }
 
 export const PRODUCT_SKU_OVERRIDES_KEY = 'gundam-hangar:product-sku-overrides';
@@ -93,21 +95,25 @@ const parseProducts = (): Product[] => {
   const idIndex = headers.indexOf('id');
   const nameIndex = headers.indexOf('name');
   const skuIndex = headers.indexOf('sku');
+  const priceIndex = headers.indexOf('price');
+  const discountedPriceIndex = headers.indexOf('discounted_price');
 
-  if (idIndex < 0 || nameIndex < 0 || skuIndex < 0) {
-    throw new Error('The product data source is missing a required id, name, or sku column.');
+  if (idIndex < 0 || nameIndex < 0 || skuIndex < 0 || priceIndex < 0 || discountedPriceIndex < 0) {
+    throw new Error('The product data source is missing a required product column.');
   }
 
   return rows.map((row) => {
     const id = Number(row[idIndex]);
     const name = row[nameIndex]?.trim();
     const sku = row[skuIndex]?.trim();
+    const price = Number(row[priceIndex]);
+    const discountedPrice = Number(row[discountedPriceIndex]);
 
-    if (!Number.isInteger(id) || !name || !sku) {
+    if (!Number.isInteger(id) || !name || !sku || !Number.isFinite(price) || !Number.isFinite(discountedPrice)) {
       throw new Error('The product data source contains an invalid product record.');
     }
 
-    return { id, name, sku };
+    return { id, name, sku, price, discountedPrice };
   });
 };
 

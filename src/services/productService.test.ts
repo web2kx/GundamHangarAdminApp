@@ -29,6 +29,8 @@ describe('searchProductBySku', () => {
       id: 1,
       name: 'P.Bandai MG 1/100 RX-0 Unicorn Gundam 03 Phenex [Narrative Ver.]',
       sku: 'mg-rx0-unicorn-nt',
+      price: 300,
+      discountedPrice: 270,
     });
   });
 
